@@ -7,6 +7,13 @@ import '@fontsource-variable/geist-mono'
 import './styles/index.css'
 import { ThemeProvider } from './hooks/useTheme'
 import { router } from './app/router'
+import { reloadOnce } from './lib/reloadOnce'
+
+// After a new deploy, page chunks from the previous build no longer exist.
+// Vite fires this event when one fails to load; reload once to get the latest build.
+window.addEventListener('vite:preloadError', (event) => {
+  if (reloadOnce()) event.preventDefault()
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

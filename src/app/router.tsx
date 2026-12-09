@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
+import { RouteError } from '@/components/layout/RouteError'
 
 /** Every page is its own chunk; the home page and shell load first. */
 const page = (load: () => Promise<{ default: React.ComponentType }>) => {
@@ -11,6 +12,7 @@ const page = (load: () => Promise<{ default: React.ComponentType }>) => {
 export const router = createBrowserRouter([
   {
     element: <Layout />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: page(() => import('@/features/home/HomePage')) },
       { path: 'articles', element: page(() => import('@/features/articles/ArticlesPage')) },
