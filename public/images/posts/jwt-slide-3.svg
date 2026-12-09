@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" font-family="IBM Plex Sans, Arial, sans-serif">
+  <rect width="1080" height="1080" fill="#0E1726"/>
+  <text x="90" y="200" fill="#E6EBF2" font-size="70" font-weight="700">The signature stops</text>
+  <text x="90" y="285" fill="#E6EBF2" font-size="70" font-weight="700">tampering.</text>
+  <g font-family="JetBrains Mono, monospace" font-size="34">
+    <rect x="90" y="380" width="900" height="150" rx="20" fill="#1B2943"/>
+    <text x="130" y="445" fill="#9AA6BB">HMAC-SHA256(header + "." + payload,</text>
+    <text x="130" y="495" fill="#9AA6BB">            secret)</text>
+    <rect x="90" y="570" width="430" height="170" rx="20" fill="#14322F"/>
+    <text x="130" y="640" fill="#2BB5A8">"role":"USER"</text>
+    <text x="130" y="700" fill="#2BB5A8">signature ✓</text>
+    <rect x="560" y="570" width="430" height="170" rx="20" fill="#3A1A24"/>
+    <text x="600" y="640" fill="#F0697E">"role":"ADMIN"</text>
+    <text x="600" y="700" fill="#F0697E">signature ✗</text>
+  </g>
+  <text x="90" y="850" fill="#E6EBF2" font-size="34">Integrity, not secrecy. Keep tokens short-lived</text>
+  <text x="90" y="900" fill="#E6EBF2" font-size="34">and always validate exp.</text>
+  <text x="990" y="1010" fill="#5C6F91" font-size="26" text-anchor="end">BeyondTheCode  3/3</text>
+</svg>

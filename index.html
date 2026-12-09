@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeyondTheCode — Rakesh Mekala</title>
+    <meta name="description" content="Rakesh Mekala, Java Full Stack Developer. Visual articles, interactive Spring Boot simulators, system design notes and interview preparation." />
+    <meta name="author" content="Rakesh Mekala" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BeyondTheCode" />
+    <meta property="og:title" content="BeyondTheCode — Rakesh Mekala" />
+    <meta property="og:description" content="Great engineering goes beyond writing code." />
+    <meta property="og:image" content="/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080D1A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('btc-theme');
+          // Dark is the brand default; a visitor's explicit choice always wins.
+          var dark = s ? s === 'dark' : true;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>BeyondTheCode needs JavaScript for its interactive simulators. Articles are still listed in the sitemap.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

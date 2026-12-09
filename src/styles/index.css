@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --c-bg: #f6f7fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #eef1f7;
+  --c-ink: #0f1529;
+  --c-muted: #5b6478;
+  --c-line: #dfe3ee;
+  --c-signal: #e9a400;
+  --c-signal-ink: #8a5a00;
+  --c-commit: #0d8a80;
+  --c-rollback: #d4234a;
+  --c-code-bg: #0f1529;
+  --c-code-ink: #e8ecf6;
+  --c-concept: #5b4bdb;
+  --c-brand-btn: #5b4bdb;
+  --c-stage: #eef1f8;
+  --c-stage-dot: #d2d8e6;
+  --c-glow: rgba(91, 75, 219, 0.10);
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #080d1a;
+  --c-surface: #0e1528;
+  --c-surface-2: #141d36;
+  --c-ink: #e8ecf6;
+  --c-muted: #8b97b3;
+  --c-line: #1c2742;
+  --c-signal: #f5b70a;
+  --c-signal-ink: #f5b70a;
+  --c-commit: #2dd4bf;
+  --c-rollback: #fb7185;
+  --c-code-bg: #060a14;
+  --c-code-ink: #e8ecf6;
+  --c-concept: #8b7bff;
+  --c-brand-btn: #6656ee;
+  --c-stage: #0a1122;
+  --c-stage-dot: #1a2440;
+  --c-glow: rgba(139, 123, 255, 0.16);
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-signal: var(--c-signal);
+  --color-signal-ink: var(--c-signal-ink);
+  --color-commit: var(--c-commit);
+  --color-rollback: var(--c-rollback);
+  --color-code-bg: var(--c-code-bg);
+  --color-code-ink: var(--c-code-ink);
+  --color-concept: var(--c-concept);
+  --color-brand: var(--c-concept);
+  --color-brand-btn: var(--c-brand-btn);
+  --color-stage: var(--c-stage);
+
+  /* Readability: secondary text never drops below 15px, captions below 13px */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+
+  --font-display: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Modular scale (1.25) */
+  --text-display: clamp(2.6rem, 1.6rem + 3.8vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-h1: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-h1--line-height: 1.08;
+  --text-h2: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-h2--line-height: 1.15;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  /* Code must show exactly what is typed: no ligatures turning -> into arrows */
+  pre, code, kbd, .font-mono { font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0; }
+  ::selection { background: color-mix(in srgb, var(--c-concept) 35%, transparent); }
+  :focus-visible {
+    outline: 2px solid var(--c-concept);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------- Article prose ---------- */
+.prose-btc {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  --tw-prose-body: var(--c-ink);
+  --tw-prose-headings: var(--c-ink);
+  --tw-prose-links: var(--c-ink);
+  --tw-prose-bold: var(--c-ink);
+  --tw-prose-counters: var(--c-muted);
+  --tw-prose-bullets: var(--c-muted);
+  --tw-prose-hr: var(--c-line);
+  --tw-prose-quotes: var(--c-ink);
+  --tw-prose-quote-borders: var(--c-concept);
+  --tw-prose-captions: var(--c-muted);
+  --tw-prose-code: var(--c-ink);
+  --tw-prose-pre-code: var(--c-code-ink);
+  --tw-prose-pre-bg: var(--c-code-bg);
+  --tw-prose-th-borders: var(--c-line);
+  --tw-prose-td-borders: var(--c-line);
+}
+.prose-btc a { text-decoration-color: var(--c-concept); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.prose-btc :where(code):not(:where(pre code)) {
+  background: var(--c-surface-2);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.prose-btc :where(code):not(:where(pre code))::before,
+.prose-btc :where(code):not(:where(pre code))::after { content: none; }
+.prose-btc pre { border: 1px solid var(--c-line); border-radius: 10px; font-size: 0.9rem; line-height: 1.65; margin: 0; }
+.prose-btc img { border-radius: 10px; border: 1px solid var(--c-line); }
+
+/* highlight.js — palette tied to the site tokens */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #f0b232; }
+.hljs-string, .hljs-attr { color: #7fd1c7; }
+.hljs-comment { color: #7d8aa3; font-style: italic; }
+.hljs-number, .hljs-literal { color: #f39aa9; }
+.hljs-title, .hljs-title.function_, .hljs-title.class_ { color: #a9c4ff; }
+.hljs-meta, .hljs-type { color: #c8b6ff; }
+
+/* Long Java class names (e.g. DataIntegrityViolationException) must never force horizontal scroll */
+@layer base {
+  h1, h2, h3, p, li, dd, dt, td { overflow-wrap: break-word; }
+}
+
+/* ---------- Lab stage: blueprint dot grid behind interactive diagrams ---------- */
+.stage {
+  background-color: var(--c-stage);
+  background-image: radial-gradient(var(--c-stage-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Packets travelling along diagram connectors */
+@keyframes packet-x { from { left: 0%; } to { left: 100%; } }
+@keyframes packet-x-back { from { left: 100%; } to { left: 0%; } }
+@keyframes packet-y { from { top: 0%; } to { top: 100%; } }
+@keyframes packet-y-back { from { top: 100%; } to { top: 0%; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up 0.25s ease-out both; }
+
+
+/* Packet orientation follows the diagram: vertical on phones, horizontal from md */
+@media (min-width: 48rem) {
+  [data-dir='forward'] { --packet-anim: packet-x !important; }
+  [data-dir='back'] { --packet-anim: packet-x-back !important; }
+}
+
+/* Soft brand glow behind hero areas (one per page, never decorative noise) */
+.hero-glow { background: radial-gradient(55% 60% at 75% 15%, var(--c-glow), transparent 70%); }

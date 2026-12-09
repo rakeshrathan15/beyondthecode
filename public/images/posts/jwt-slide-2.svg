@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" font-family="IBM Plex Sans, Arial, sans-serif">
+  <rect width="1080" height="1080" fill="#0E1726"/>
+  <text x="90" y="200" fill="#E6EBF2" font-size="70" font-weight="700">Anyone can read</text>
+  <text x="90" y="285" fill="#E6EBF2" font-size="70" font-weight="700">the payload.</text>
+  <text x="90" y="370" fill="#9AA6BB" font-size="34">Base64URL decode needs no key.</text>
+  <rect x="90" y="440" width="900" height="380" rx="20" fill="#1B2943"/>
+  <g font-family="JetBrains Mono, monospace" font-size="40" fill="#E6EBF2">
+    <text x="140" y="520">{</text>
+    <text x="180" y="585"><tspan fill="#7FD1C7">"sub"</tspan>: "rakesh",</text>
+    <text x="180" y="650"><tspan fill="#7FD1C7">"role"</tspan>: "USER",</text>
+    <text x="180" y="715"><tspan fill="#7FD1C7">"exp"</tspan>: 1767225600</text>
+    <text x="140" y="780">}</text>
+  </g>
+  <text x="90" y="920" fill="#F0697E" font-size="34">Never put secrets or personal data here.</text>
+  <text x="990" y="1010" fill="#5C6F91" font-size="26" text-anchor="end">BeyondTheCode  2/3</text>
+</svg>
